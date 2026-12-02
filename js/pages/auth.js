@@ -5,8 +5,6 @@ function bindEyes() {
 }
 async function initLogin() {
   bindEyes();
-  /* Handler dipasang LEBIH DULU (sebelum await apa pun), supaya klik Masuk di koneksi lambat
-     tidak jatuh ke submit biasa ke login.php dan menampilkan JSON mentah. */
   $('#loginForm').onsubmit = async e => {
     e.preventDefault();
     const r = await api('login.php', new FormData(e.target));
