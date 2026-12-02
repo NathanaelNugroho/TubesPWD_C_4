@@ -14,11 +14,9 @@ function objFD(o) {
 }
 
 /* ---- Pembantu untuk XHTML 1.0 Strict ---- */
-/* Strict tidak punya atribut hidden, data-*, placeholder, onerror, dsb. Semuanya diganti: */
 const show = (el, on) => { if (el) el.classList.toggle('hide', !on); };   // tampil/sembunyi lewat class "hide"
 const bodyPage = () => document.body.id.replace(/^page-/, '');            // <body id="page-xxx">
 
-/* Atribut/tipe HTML5 dipasang lewat JS: title -> placeholder, class t-* -> type input */
 function enhance(root) {
   root = root || document;
   $$('input[title]', root).forEach(i => { if (/^(text|password)$/.test(i.type) && !i.placeholder) i.placeholder = i.title; });
