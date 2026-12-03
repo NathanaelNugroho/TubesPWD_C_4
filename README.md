@@ -6,6 +6,9 @@
                   => Kristoforus Glenn Diego Tristan - 250713426
                   => Angelina Stella Sulistyaningrum - 250713281
                   => Briggitha Jovinca Hervian Go - 250713275
+        
+        STAFF USERNAME: admin
+        STAFF PASSWORD: 123456
 
 
 
