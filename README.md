@@ -8,9 +8,7 @@
                   => Briggitha Jovinca Hervian Go - 250713275
 
 
-//ADMIN//
-Username        : admin
-Password        : 123456
+
                   
 
 
