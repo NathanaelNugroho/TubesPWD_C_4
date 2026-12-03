@@ -1,6 +1,4 @@
 /* Keranjang & ringkasan */
-
-/* Membagi halaman keranjang menjadi daftar buku dan panel ringkasan. */
 .layout{
   display:grid;
   grid-template-columns:
@@ -8,27 +6,18 @@
   align-items:start;
   margin-top:18px
 }
-
-/* Menata baris pilih semua dan memberi jarak antar elemen. */
 .pick-all{
   display:flex;
   align-items:center;
   gap:12px;
   padding:10px 16px;
   margin-bottom:14px
-}
-
-/* Menyesuaikan label pilih semua agar rapat dengan kotak centang. */
-.pick-all label{
+}.pick-all label{
   margin:0;
   font-weight:500;
   font-size:13px
 }
-
-/* Mendorong tombol hapus semua ke sisi kanan baris. */
 .pick-all .del-all{margin-left:auto}
-
-/* Menata satu baris buku di keranjang. */
 .item{
   display:flex;
   align-items:center;
@@ -36,55 +25,35 @@
   padding:14px 16px;
   margin-bottom:12px
 }
-
-/* Mengatur ukuran dan jarak judul buku dalam baris keranjang. */
 .item .t{
   font-size:14px;
   margin-top:2px
 }
-
-/* Menampilkan nama penulis dengan ukuran kecil dan warna sekunder. */
 .item .a{
   font-size:12px;
   color:var(--muted)
 }
-
-/* Menampilkan peringatan, seperti buku masih dipinjam atau lisensi habis. */
 .warn{
   font-size:11px;
   color:var(--red);
   margin-top:4px
 }
-
-/* Memberi ruang di dalam kartu ringkasan peminjaman. */
 .summary{
   padding:20px
 }
-
-/* Membatasi lebar judul pada kartu ringkasan. */
 .summary h3{
   font-size:14px;
   max-width:110px
 }
-
-/* Menyusun label dan nilai ringkasan pada dua sisi satu baris. */
 .sum-row{
   display:flex;
   justify-content:space-between;
   gap:14px;
   font-size:13px
 }
-
-/* Merapikan daftar buku terpilih di dalam ringkasan. */
 .sum-row ul{margin:0;padding-left:16px;text-align:left;flex:1}
-
-/* Memberi jarak vertikal pada pilihan lama peminjaman. */
 .summary select{margin:4px 0 16px}
-
-/* Memberi jarak atas pada tombol aksi di ringkasan. */
 .summary .btn{margin-top:4px}
-
-/* Menumpuk daftar dan ringkasan menjadi satu kolom pada layar kecil. */
 @media(max-width:820px){
   .layout{grid-template-columns:1fr}
 }

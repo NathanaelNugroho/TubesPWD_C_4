@@ -1,12 +1,9 @@
 <?php
 require 'config.php';
-
-/* Keranjang hanya tersedia bagi pengguna login yang bukan staff. */
 $u = need_login(); $uid = (int)$u['id_user'];
 if ($u['role'] === 'staff') fail('Staff tidak dapat meminjam buku.', 403);
 $cart = $_SESSION['cart'] ?? [];
 
-/* Tangani penghapusan pilihan atau proses peminjaman buku yang dipilih. */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $a = $_POST['action'] ?? '';
     $sel = array_values(array_unique(array_filter((array)($_POST['isbn'] ?? []), 'strlen')));
@@ -18,12 +15,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$sel) fail('Pilih minimal satu buku.');
         $hari = (int)($_POST['hari'] ?? 1);
         if ($hari < 1 || $hari > MAX_HARI) fail('Lama peminjaman maksimal ' . MAX_HARI . ' hari.');
-
-        /* Kunci baris buku dan cek ulang stok dalam transaksi agar lisensi tidak dipakai ganda. */
         $pdo->beginTransaction();
         try {
             $in = implode(',', array_fill(0, count($sel), '?'));
-
             // kunci baris buku agar stok lisensi tidak balapan antar user
             $rows = q("SELECT isbn FROM buku WHERE isbn IN ($in) FOR UPDATE", $sel)->fetchAll();
             if (count($rows) !== count($sel)) throw new Exception('Ada buku yang tidak ditemukan.');
@@ -45,7 +39,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     fail('Aksi tidak dikenal.');
 }
 
-/* Muat detail buku yang masih ada di keranjang dan bersihkan ISBN yang sudah tidak tersedia. */
 $items = [];
 if ($cart) {
     $in = implode(',', array_fill(0, count($cart), '?'));
@@ -54,6 +47,4 @@ if ($cart) {
     foreach ($cart as $isbn) if (isset($by[$isbn])) $items[] = $by[$isbn];
     $_SESSION['cart'] = array_column($items, 'isbn');
 }
-
-/* Kirim daftar buku keranjang dan batas lama peminjaman untuk antarmuka. */
 ok(['items' => $items, 'max_hari' => MAX_HARI]);

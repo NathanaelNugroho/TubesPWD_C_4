@@ -1,6 +1,4 @@
 /* Komponen yang dipakai ulang di banyak halaman */
-
-/* Gaya dasar tombol untuk aksi dan tautan yang ditampilkan sebagai tombol. */
 .btn{
     display:inline-block;
     border:1px solid var(--line);
@@ -14,33 +12,17 @@
     cursor:pointer;
     text-align:center
 }
-
-/* Memberi latar lembut saat tombol disorot. */
 .btn:hover{background:var(--soft)}
-
-/* Menandai tombol nonaktif dan mencegah kesan bahwa tombol bisa diklik. */
 .btn:disabled{opacity:.55;cursor:not-allowed}
-
-/* Membuat varian tombol berukuran kecil. */
 .btn-sm{padding:7px 12px;font-size:12px}
-
-/* Membuat tombol memenuhi lebar wadahnya. */
 .btn-block{display:block;width:100%}
-
-/* Membuat tombol aksi utama dengan latar biru dan teks putih. */
 .btn-primary{
     background:var(--blue-d);
     border-color:var(--blue-d);
     color:#fff
 }
-
-/* Menggelapkan tombol utama saat disorot. */
 .btn-primary:hover{background:var(--blue)}
-
-/* Memberi warna merah pada tombol aksi berbahaya. */
 .btn-danger{color:var(--red);border-color:#f0c9c9}
-
-/* Membuat tombol garis terang yang cocok dipakai di atas latar gelap. */
 .btn-outline-light{
     background:transparent;
     border-color:rgba(255,255,255,.6);
@@ -49,18 +31,12 @@
     font-size:11px;
     letter-spacing:.04em
 }
-
-/* Menambahkan latar transparan saat tombol garis terang disorot. */
 .btn-outline-light:hover{background:rgba(255,255,255,.12)}
-
-/* Menyediakan bingkai dan latar dasar kartu konten. */
 .card{
     border:1px solid var(--line);
     border-radius:10px;
     background:#fff
 }
-
-/* Menentukan rasio dan wadah untuk gambar sampul buku. */
 .cover{
     position:relative;
     aspect-ratio:2/3;
@@ -70,11 +46,7 @@
     display:grid;
     place-items:center
 }
-
-/* Menampilkan huruf pengganti ketika sampul buku tidak tersedia. */
 .cover span{font:500 36px var(--serif);color:#9aa7bb}
-
-/* Membuat gambar sampul mengisi area cover tanpa mengubah proporsinya. */
 .cover img{
     position:absolute;
     inset:0;
@@ -83,11 +55,7 @@
     object-fit:cover;
     background:#fff
 }
-
-/* Membuat varian sampul kecil untuk daftar dan menyusun pembungkusnya. */
 .thumb{width:44px;flex:none}.thumb .cover{border-radius:3px}.thumb .cover span{font-size:16px}
-
-/* Menata tombol ikon tanpa bingkai atau latar. */
 .icon-btn{
     border:0;
     background:none;
@@ -95,31 +63,22 @@
     cursor:pointer;
     padding:6px
 }
-
-/* Mencegah gambar ikon tombol tampil dengan jarak bawaan. */
 .icon-btn img{
     display:block
 }
-
-/* Meredupkan ikon saat tombol disorot. */
 .icon-btn:hover img{
     opacity:.55
 }
-
-/* Memusatkan pesan keadaan kosong dan memberi warna sekunder. */
 .empty{
     padding:40px 20px;
     text-align:center;
     color:var(--muted)
 }
-
-/* Menonjolkan tautan di dalam pesan keadaan kosong. */
 .empty a{
     color:var(--blue);
     font-weight:600
 }
-
-/* Menampilkan notifikasi sementara di bagian bawah layar. */
+/* toast */
 .toast{
     position:fixed;
     bottom:24px;
@@ -135,14 +94,10 @@
     z-index:99;
     max-width:90vw
 }
-
-/* Memunculkan notifikasi dan menggesernya ke posisi tampil. */
 .toast.show{
     opacity:1;
     transform:translate(-50%,0)
 }
-
-/* Memberi latar merah pada notifikasi kesalahan. */
 .toast.err{
     background:var(--red)
 }

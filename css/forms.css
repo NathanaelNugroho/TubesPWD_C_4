@@ -1,25 +1,17 @@
 /* Pengaturan & form tambah buku */
-
-/* Memberi padding pada panel formulir dan jarak bawah antar panel. */
 .pad{padding:22px 26px;margin-bottom:30px}
-
-/* Menata judul panel dan memisahkannya dari isi formulir. */
 .card-title{
   margin:0 0 14px;
   padding-bottom:12px;
   border-bottom:1px solid var(--line);
   font-size:16px
 }
-
-/* Menyusun foto profil dan keterangannya dalam satu baris. */
 .avatar-row{
   display:flex;
   gap:18px;
   align-items:center;
   margin:6px 0 4px
 }
-
-/* Menampilkan avatar profil berukuran besar dan berbentuk lingkaran. */
 .avatar-lg{
   width:72px;
   height:72px;
@@ -28,37 +20,27 @@
   background:#e3ecfb;
   flex:none
 }
-
-/* Menyusun kolom URL dan tombol terkait secara berdampingan. */
 .url-row{
   display:flex;
   gap:8px;
   margin-top:10px
 }
-
-/* Mengatur ukuran input URL di dalam baris URL. */
 .url-row input{
   height:34px;
   font-size:12px;
   width:260px
 }
-
-/* Membagi isian formulir menjadi dua kolom. */
 .two{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:0 24px
 }
-
-/* Memisahkan area tombol formulir dengan garis dan jarak di atasnya. */
 .form-foot{
   border-top:1px solid var(--line);
   margin-top:22px;
   padding-top:16px;
   text-align:right
 }
-
-/* Mengubah formulir dua kolom menjadi satu kolom pada layar kecil. */
 @media(max-width:820px){
   .two{grid-template-columns:1fr}
 }

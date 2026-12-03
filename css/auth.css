@@ -1,14 +1,10 @@
 /* Halaman masuk & daftar */
-
-/* Mengatur latar halaman autentikasi dan menempatkan konten di tengah layar. */
 .auth-bg{
   background:#dfe5f1;
   min-height:100vh;display:grid;
   place-items:center;
   padding:24px
 }
-
-/* Membuat kartu autentikasi dua kolom dengan sudut membulat dan bayangan. */
 .auth-card{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -19,20 +15,14 @@
   background:#fff;
   box-shadow:0 20px 50px rgba(30,50,100,.15)
 }
-
-/* Memberi jarak di dalam area formulir masuk atau pendaftaran. */
 .auth-form{
   padding:44px 40px
 }
-
-/* Mengatur tampilan judul utama pada formulir autentikasi. */
 .auth-form h1{
   font-family:var(--serif);
   font-weight:500;
   font-size:26px
 }
-
-/* Menata panel samping berwarna sebagai area informasi atau ajakan. */
 .auth-side{
   background:var(--blue);
   color:#fff;
@@ -45,8 +35,6 @@
   position:relative;
   overflow:hidden
 }
-
-/* Menambahkan hiasan lingkaran transparan di sudut panel samping. */
 .auth-side::before{
   content:"";
   position:absolute;
@@ -57,14 +45,10 @@
   top:-140px;
   right:-100px
 }
-
-/* Mengatur ukuran dan jarak judul di panel samping. */
 .auth-side h2{
   font-size:28px;
   margin:0 0 14px
 }
-
-/* Membatasi lebar dan mengatur keterbacaan teks deskripsi panel samping. */
 .auth-side p{
   font-size:12px;
   line-height:1.6;
@@ -72,8 +56,6 @@
   margin:0 0 26px;
   opacity:.9
 }
-
-/* Menata ikon dan input dalam satu baris dengan bingkai dan latar lembut. */
 .input-wrap{
   display:flex;
   align-items:center;
@@ -84,8 +66,6 @@
   padding:0 12px;
   color:var(--muted)
 }
-
-/* Membuat input mengisi sisa ruang di dalam pembungkus tanpa bingkai sendiri. */
 .input-wrap input{
   border:0;
   background:transparent;
@@ -94,24 +74,16 @@
   height:42px;
   min-width:0
 }
-
-/* Menghilangkan outline bawaan input saat fokus karena status fokus ditampilkan pada pembungkus. */
 .input-wrap input:focus{
   outline:0
 }
-
-/* Mengubah warna bingkai pembungkus ketika input di dalamnya sedang fokus. */
 .input-wrap:focus-within{
   border-color:var(--blue)
 }
-
-/* Menampilkan ikon input tanpa menyusut atau menambahkan jarak bawah. */
 .input-wrap img{
   flex:none;
   display:block
 }
-
-/* Menata tombol ikon, misalnya tombol untuk menampilkan atau menyembunyikan kata sandi. */
 .eye{
   border:0;
   background:none;
@@ -120,19 +92,8 @@
   display:flex;
   padding:0
 }
-
-/* Menyediakan area untuk pesan validasi formulir dan memberi warna pesan kesalahan. */
 .form-msg{min-height:20px;margin:14px 0 6px;font-size:12px;color:var(--red)}
-
-/* Mengubah warna pesan formulir menjadi hijau ketika proses berhasil. */
 .form-msg.good{color:var(--green)}
-
-/* Menyesuaikan tata letak kartu autentikasi agar nyaman pada layar kecil. */
 @media(max-width:820px){
-
-  /* Menumpuk kolom kartu menjadi satu kolom pada layar kecil. */
-  .auth-card{grid-template-columns:1fr}
-
-  /* Memindahkan panel samping ke bawah formulir dan mengurangi padding-nya. */
-  .auth-side{order:2;padding:30px}
+  .auth-card{grid-template-columns:1fr}.auth-side{order:2;padding:30px}
 }
