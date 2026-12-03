@@ -1,11 +1,13 @@
 <?php
 require 'config.php';
-$u = need_login(); $uid = (int)$u['id_user'];
+$u = me(); $uid = $u ? (int)$u['id_user'] : 0;   // tamu (belum login) boleh melihat Beranda
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    need_login();
     $a = $_POST['action'] ?? '';
     $isbn = trim($_POST['isbn'] ?? '');
     if ($a === 'keranjang') {
+        if ($u['role'] === 'staff') fail('Staff tidak dapat meminjam buku.', 403);
         $b = q(book_sql($uid) . ' WHERE b.isbn=?', [$isbn])->fetch();
         if (!$b) fail('Buku tidak ditemukan.', 404);
         if ($b['dipinjam']) fail('Kamu masih meminjam buku ini. Kembalikan dulu sebelum meminjam lagi.');

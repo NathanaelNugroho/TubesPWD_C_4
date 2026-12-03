@@ -1,6 +1,7 @@
 <?php
 require 'config.php';
 $u = need_login(); $uid = (int)$u['id_user'];
+if ($u['role'] === 'staff') fail('Staff tidak dapat meminjam buku.', 403);
 $cart = $_SESSION['cart'] ?? [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

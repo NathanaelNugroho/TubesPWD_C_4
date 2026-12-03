@@ -5,6 +5,6 @@ database MySQL
 
 2.import sql file yang berada pada folder ini kedalam database tersebut
 
-3.pastikan directory file-file xhtml dan php, folder js,css,books,images,serta readme_db&sql adalah "xamp\htdocs\e-lib\namaFolderAtauNamaFile"
+3.pastikan directory file-file xhtml dan php, folder js,css,books,images,serta readme_db&sql adalah "xampp\htdocs\e-lib\namaFolderAtauNamaFile"
 
-4.access website melalui localhost/e-lib/login.xhtml
+4.access website melalui localhost/e-lib/index.xhtml

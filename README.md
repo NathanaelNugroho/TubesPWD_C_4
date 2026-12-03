@@ -10,7 +10,7 @@
 
 //ADMIN//
 Username        : admin
-Password        : 111111
+Password        : 123456
                   
 
 

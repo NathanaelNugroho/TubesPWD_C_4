@@ -9,14 +9,21 @@ function toast(msg, err) {
 }
 function renderNav(u, q) {
   const cur = bodyPage();
-  const L = [['index', 'Beranda'], ['keranjang', 'Keranjang'], ['riwayat', 'Riwayat'], ['pengaturan', 'Pengaturan']];
-  if (u.role === 'staff') L.push(['tambah-buku', 'Tambah Buku']);
+  const staff = !!u && u.role === 'staff';
+  const L = [['index', 'Beranda']];
+  if (u) {
+    if (!staff) L.push(['keranjang', 'Keranjang']);
+    L.push(['riwayat', 'Riwayat'], ['pengaturan', 'Pengaturan']);
+    if (staff) L.push(['tambah-buku', 'Tambah Buku']);
+  }
+  const akun = u ? `<a class="profile" href="pengaturan.xhtml"><img class="avatar" src="${esc(u.pfp_url || AVATAR)}" alt="" /><span><b>${esc(u.username)}</b><small>${staff ? 'Staff' : 'Member'}</small></span></a>`
+    : '<a class="btn btn-sm btn-primary" href="login.xhtml">Login</a>';
   $('#nav').innerHTML = `<div class="topbar">
     ${cur === 'index' ? `<form id="searchForm" class="search" action="index.xhtml" method="get"><div class="search-in"><img src="images/icons/search.svg" width="15" height="15" alt="" /><input id="q" name="q" type="text" class="t-search" title="Cari judul, penulis, ISBN" value="${esc(q || '')}" /></div></form>` : '<div class="spacer"></div>'}
-    <div class="navlinks">${L.map(([k, t]) => `<a href="${k}.xhtml" class="${k === cur ? 'on' : ''}">${t}${k === 'keranjang' ? `<span class="badge${u.cart ? '' : ' hide'}" id="cartBadge">${u.cart}</span>` : ''}</a>`).join('')}<a href="#" id="logout">Keluar</a></div>
-    <a class="profile" href="pengaturan.xhtml"><img class="avatar" src="${esc(u.pfp_url || AVATAR)}" alt="" /><span><b>${esc(u.username)}</b><small>${u.role === 'staff' ? 'Staff' : 'Member'}</small></span></a></div>`;
+    <div class="navlinks">${L.map(([k, t]) => `<a href="${k}.xhtml" class="${k === cur ? 'on' : ''}">${t}${k === 'keranjang' ? `<span class="badge${u.cart ? '' : ' hide'}" id="cartBadge">${u.cart}</span>` : ''}</a>`).join('')}${u ? '<a href="#" id="logout">Keluar</a>' : ''}</div>
+    ${akun}</div>`;
   enhance($('#nav'));
-  $('#logout').onclick = async e => { e.preventDefault(); await api('login.php?logout=1'); location.href = 'login.xhtml'; };
+  if (u) $('#logout').onclick = async e => { e.preventDefault(); await api('login.php?logout=1'); location.href = 'login.xhtml'; };
 }
 const setCart = n => { const b = $('#cartBadge'); if (b) { b.textContent = n; show(b, n > 0); } };
 const cover = (url, t) => `<div class="cover">${url ? `<img src="${esc(url)}" alt="${esc(t)}" />` : ''}<span>${esc((t || '?').charAt(0))}</span></div>`;
