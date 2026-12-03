@@ -1,10 +1,14 @@
 /* Riwayat peminjaman */
+
+/* Menata tombol filter riwayat dalam satu baris. */
 .tabs{
   display:inline-flex;
   gap:6px;
   padding:8px;
   margin:18px 0 22px
 }
+
+/* Mengatur tampilan dasar setiap tombol filter riwayat. */
 .tab{border:0;
   background:none;
   padding:8px 18px;
@@ -14,11 +18,15 @@
   color:var(--muted);
   cursor:pointer
 }
+
+/* Menandai filter riwayat yang sedang dipilih. */
 .tab.active{
   background:var(--blue-d);
   color:#fff;
   font-weight:600
 }
+
+/* Menyusun kolom informasi untuk satu entri riwayat peminjaman. */
 .tr{
   display:grid;
   grid-template-columns:2.6fr 1.1fr 1.1fr 1.2fr 1fr;
@@ -26,6 +34,8 @@
   gap:12px;
   padding:14px 20px
 }
+
+/* Memberi tampilan judul kolom pada daftar riwayat. */
 .th{
   background:var(--soft);
   border-radius:8px;
@@ -36,28 +46,40 @@
   padding-top:10px;
   padding-bottom:10px
 }
+
+/* Membingkai baris riwayat dan memberi jarak dari baris berikutnya. */
 .tr.row{
   border:1px solid var(--line);
   border-radius:10px;
   margin-bottom:12px;
   font-size:13px
 }
+
+/* Menyusun sampul dan keterangan buku pada satu baris. */
 .bk{
   display:flex;
   gap:16px;
   align-items:center
 }
+
+/* Mengatur lebar sampul kecil dalam baris riwayat. */
 .bk .thumb{
   width:40px
 }
+
+/* Menampilkan judul buku sebagai teks blok yang lebih menonjol. */
 .bk b{
   display:block;
   font-size:14px
 }
+
+/* Menampilkan detail tambahan buku dengan warna sekunder. */
 .bk small{
   color:var(--muted);
   font-size:12px
 }
+
+/* Menyusun status peminjaman secara vertikal dengan teks tebal kecil. */
 .st{
   display:flex;
   flex-direction:column;
@@ -65,6 +87,8 @@
   font-weight:600;
   gap:2px
 }
+
+/* Menambahkan titik penanda di depan status peminjaman. */
 .st::before{
   content:"";
   width:6px;
@@ -75,9 +99,19 @@
   margin-right:5px;
   vertical-align:middle
 }
+
+/* Menampilkan keterangan status dengan ukuran lebih kecil. */
 .st small{font-weight:400;color:var(--muted);padding-left:11px}
+
+/* Memberi warna berbeda untuk status dipinjam, selesai, segera jatuh tempo, dan terlambat. */
 .st-dipinjam{color:var(--blue)}.st-selesai{color:var(--green)}.st-segera{color:var(--orange)}.st-terlambat{color:var(--red)}
+
+/* Menumpuk tombol aksi pada satu kolom dan merapatkannya ke kiri. */
 .acts{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+
+/* Menyederhanakan tabel riwayat menjadi dua kolom pada layar kecil. */
 @media(max-width:820px){
+
+  /* Menyembunyikan judul kolom dan menata ulang baris riwayat untuk layar kecil. */
   .th{display:none}.tr.row{grid-template-columns:1fr 1fr}.tr.row .bk{grid-column:1/-1}
 }

@@ -1,8 +1,12 @@
 'use strict';
+
 /* Halaman Masuk (login.xhtml) & Daftar (pendaftaran.xhtml) */
+/* Mengaktifkan tombol untuk menampilkan atau menyembunyikan password. */
 function bindEyes() {
-  $$('.eye').forEach(b => b.onclick = () => { const i = $('#' + b.value); i.type = i.type === 'password' ? 'text' : 'password'; });
+  $$('.eye').forEach(b => b.onclick = () => { const i =$('#' + b.value); i.type = i.type === 'password' ? 'text' : 'password'; });
 }
+
+/* Memasang proses login, menampilkan pesan hasil, dan mengalihkan pengguna yang sudah login. */
 async function initLogin() {
   bindEyes();
   $('#loginForm').onsubmit = async e => {
@@ -12,6 +16,8 @@ async function initLogin() {
   };
   const s = await api('login.php'); if (s.user) location.href = 'index.xhtml';
 }
+
+/* Memasang proses pendaftaran dan menampilkan hasil validasi dari server. */
 async function initPendaftaran() {
   $('#regForm').onsubmit = async e => {
     e.preventDefault();
@@ -20,6 +26,8 @@ async function initPendaftaran() {
     if (r.ok) setTimeout(() => location.href = 'login.xhtml', 1200);
   };
 }
+
+/* Menjalankan inisialisasi sesuai halaman autentikasi yang sedang dibuka. */
 document.addEventListener('DOMContentLoaded', () => {
   const p = bodyPage();
   if (p === 'login') initLogin(); else if (p === 'pendaftaran') initPendaftaran();

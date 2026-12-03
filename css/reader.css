@@ -1,4 +1,6 @@
 /* Pembaca buku (baca.xhtml) */
+
+/* Mengisi layar dengan area pembaca dan mencegah pemilihan teks di halaman buku. */
 .reader-body{
     background:#eef1f6;
     height:100vh;
@@ -8,6 +10,8 @@
     -webkit-user-select:none;
     user-select:none
 }
+
+/* Menata bilah judul dan kontrol pembaca di bagian atas. */
 .rd-bar{
     display:flex;
     align-items:center;
@@ -16,6 +20,8 @@
     background:#fff;
     border-bottom:1px solid var(--line)
 }
+
+/* Menampilkan judul buku dan memotong teks yang terlalu panjang. */
 .rd-title{
     flex:1;
     font-weight:600;
@@ -24,22 +30,30 @@
     overflow:hidden;
     text-overflow:ellipsis
 }
+
+/* Menyusun kontrol halaman dan pembesaran secara horizontal. */
 .rd-ctrl{
     display:flex;
     align-items:center;
     gap:8px;
     font-size:13px
 }
+
+/* Mengatur ukuran input nomor halaman. */
 .rd-ctrl input{
     width:64px;
     height:32px;
     text-align:center;
     padding:0 6px
 }
+
+/* Menampilkan latar dasar indikator progres pembacaan. */
 .rd-progress{
     height:4px;
     background:#dfe5f1
 }
+
+/* Menampilkan bagian terisi dari indikator progres. */
 .rd-progress i{
     display:block;
     height:100%;
@@ -47,6 +61,8 @@
     background:var(--blue);
     transition:width .3s
 }
+
+/* Menyediakan area gulir untuk menampilkan halaman buku di tengah. */
 .rd-stage{
     flex:1;
     overflow:auto;
@@ -55,14 +71,26 @@
     padding:16px;
     position:relative
 }
+
+/* Memusatkan pesan pemuatan dan kesalahan di area pembaca. */
 .rd-msg{
     align-self:center;
     color:var(--muted);
     text-align:center
 }
+
+/* Memberi warna merah pada pesan kesalahan dan biru pada tautannya. */
 .rd-msg.err{color:var(--red)}.rd-msg a{color:var(--blue);font-weight:600}
+
+/* Menata kanvas yang digunakan PDF.js untuk menggambar halaman PDF. */
 #pdfCanvas{display:block;margin:0 auto;box-shadow:0 4px 18px rgba(30,50,100,.15);background:#fff;max-width:none;-webkit-touch-callout:none}
+
+/* Menata wadah yang digunakan epub.js untuk menampilkan buku EPUB. */
 #epub{width:100%;max-width:820px;align-self:stretch;background:#fff;box-shadow:0 4px 18px rgba(30,50,100,.15)}
+
+/* Membungkus kontrol dan mengurangi padding pembaca pada layar kecil. */
 @media(max-width:820px){.rd-bar{flex-wrap:wrap;gap:8px;padding:8px 12px}.rd-title{order:3;flex-basis:100%}.rd-stage{padding:8px}}
+
 /* cegah cetak halaman buku */
+/* Menyembunyikan tampilan pembaca saat halaman dicetak. */
 @media print{body{display:none!important}}
