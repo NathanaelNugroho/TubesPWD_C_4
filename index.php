@@ -1,7 +1,10 @@
 <?php
 require 'config.php';
+
+/* Beranda dapat dilihat tamu; ID pengguna dipakai untuk status peminjaman bila login. */
 $u = me(); $uid = $u ? (int)$u['id_user'] : 0;   // tamu (belum login) boleh melihat Beranda
 
+/* Tangani permintaan penambahan buku ke keranjang setelah memeriksa hak akses dan stok. */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     need_login();
     $a = $_POST['action'] ?? '';
@@ -20,6 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     fail('Aksi tidak dikenal.');
 }
 
+/* Cari buku berdasarkan kata kunci, atau tampilkan buku populer dan seluruh katalog. */
 $cari = trim($_GET['q'] ?? '');
 if ($cari !== '') {
     $l = '%' . $cari . '%';
@@ -30,9 +34,13 @@ if ($cari !== '') {
     $semua = q(book_sql($uid) . ' ORDER BY b.judul')->fetchAll();
     $judul = 'Populer Sekarang';
 }
+
+/* Ambil buku terakhir yang sedang dibaca pengguna dan masih dipinjam secara aktif. */
 $reading = q("SELECT b.isbn, b.judul, b.halaman, pr.halaman_terakhir, " . AUTHORS . " AS penulis
               FROM progres pr JOIN buku b ON b.isbn=pr.isbn
               WHERE pr.id_user=? AND EXISTS(SELECT 1 FROM detail_pinjam d JOIN pinjam j ON j.id_pinjam=d.id_pinjam
                                             WHERE d.isbn=b.isbn AND j.id_user=pr.id_user AND j.status='aktif')
               ORDER BY pr.updated_at DESC LIMIT 1", [$uid])->fetch() ?: null;
+
+/* Kirim data katalog dan progres membaca untuk ditampilkan di beranda. */
 ok(['judul' => $judul, 'populer' => $populer, 'semua' => $semua, 'reading' => $reading]);

@@ -1,6 +1,10 @@
 <?php
 require 'config.php';
+
+/* Akhiri sesi dan hapus data login ketika pengguna meminta keluar. */
 if (isset($_GET['logout'])) { $_SESSION = []; session_destroy(); json_out(['ok' => true]); }
+
+/* Validasi kredensial, verifikasi hash password, lalu buat sesi login baru. */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = trim($_POST['username'] ?? ''); $pw = $_POST['password'] ?? '';
     if ($id === '' || $pw === '') fail('Username dan password wajib diisi.', 422);
@@ -11,4 +15,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $_SESSION['cart'] = [];
     ok(['message' => 'Login berhasil.']);
 }
-ok(); // cek status login
+
+/* Permintaan tanpa POST hanya mengembalikan status pengguna saat ini. */
+ok();

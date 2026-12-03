@@ -1,8 +1,12 @@
 'use strict';
+
 /* Update buku, khusus staff (edit-buku.xhtml?isbn=...) */
+/* Memuat data buku, mengisi formulir, dan mengirim perubahan ke server. */
 async function initEdit() {
   const url = 'edit-buku.php?isbn=' + encodeURIComponent(new URLSearchParams(location.search).get('isbn') || '');
   const form = $('#bookForm'), btn = $('#bookForm button[type="submit"]');
+
+  /* Mengambil data buku dan mengisikan nilainya ke kontrol formulir yang tersedia. */
   async function load() {
     const r = await api(url);
     if (!r.ok) { btn.disabled = true; toast(r.error, 1); return r; }
@@ -10,6 +14,8 @@ async function initEdit() {
     for (const k in r.buku) { const el = $('#' + k); if (el) el.value = r.buku[k] == null ? '' : r.buku[k]; }
     return r;
   }
+
+  /* Menangani penyimpanan formulir dan mencegah pengiriman halaman bawaan browser. */
   form.onsubmit = async e => {
     e.preventDefault();
     btn.disabled = true;
@@ -20,4 +26,6 @@ async function initEdit() {
   const r = await load();
   const u = r.user || (await api('login.php')).user; renderNav(u);
 }
+
+/* Mulai menyiapkan halaman edit setelah dokumen selesai dimuat. */
 document.addEventListener('DOMContentLoaded', initEdit);

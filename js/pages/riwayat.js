@@ -1,8 +1,14 @@
 'use strict';
+
 /* Riwayat peminjaman (riwayat.xhtml) */
+/* Memuat riwayat, memfilter status, dan menangani aksi pengembalian buku. */
 async function initRiwayat() {
+
+  /* Label yang ditampilkan untuk setiap status peminjaman dari server. */
   const LBL = { dipinjam: 'Sedang Dipinjam', selesai: 'Selesai', segera: 'Segera Jatuh Tempo', terlambat: 'Terlambat' };
   let f = 'semua', first = true, isStaff = false, myId = 0;
+
+  /* Mengambil data sesuai filter dan membuat baris riwayat untuk pengguna. */
   async function load() {
     const r = await api('riwayat.php?filter=' + f);
     if (first) {
@@ -28,11 +34,17 @@ async function initRiwayat() {
         <span class="acts">${borrower}${act}</span></div>`;
     }).join('') : '<div class="card empty">Belum ada riwayat peminjaman. <a href="index.xhtml">Cari buku</a></div>';
   }
+
+  /* Mengubah filter status dan memuat ulang daftar riwayat. */
   $('#tabs').onclick = e => { const t = e.target.closest('.tab'); if (!t) return; $$('.tab').forEach(x => x.classList.toggle('active', x === t)); f = t.value; load(); };
+
+  /* Mengonfirmasi dan mengirim aksi pengembalian buku ke server. */
   $('#rows').onclick = async e => {
     const b = e.target.closest('.ret-btn'); if (!b || !confirm('Kembalikan buku ini sekarang?')) return;
     const r = await api('riwayat.php', { action: 'kembali', id: b.value }); r.ok ? (toast(r.message), load()) : toast(r.error, 1);
   };
   load();
 }
+
+/* Mulai menyiapkan riwayat setelah dokumen selesai dimuat. */
 document.addEventListener('DOMContentLoaded', initRiwayat);

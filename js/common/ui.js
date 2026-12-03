@@ -1,5 +1,7 @@
 'use strict';
+
 /* Komponen UI bersama: toast, navigasi, badge keranjang, sampul buku */
+/* Membuat notifikasi sementara untuk pesan sukses atau kesalahan. */
 function toast(msg, err) {
   const t = document.createElement('div');
   t.className = 'toast' + (err ? ' err' : ''); t.textContent = msg;
@@ -7,6 +9,8 @@ function toast(msg, err) {
   setTimeout(() => t.classList.add('show'), 10);
   setTimeout(() => t.remove(), 3800);
 }
+
+/* Membuat isi navigasi berdasarkan pengguna, halaman aktif, dan kata pencarian. */
 function renderNav(u, q) {
   const cur = bodyPage();
   const staff = !!u && u.role === 'staff';
@@ -25,5 +29,9 @@ function renderNav(u, q) {
   enhance($('#nav'));
   if (u) $('#logout').onclick = async e => { e.preventDefault(); await api('login.php?logout=1'); location.href = 'login.xhtml'; };
 }
+
+/* Memperbarui jumlah dan visibilitas lencana keranjang di bilah navigasi. */
 const setCart = n => { const b = $('#cartBadge'); if (b) { b.textContent = n; show(b, n > 0); } };
+
+/* Membuat markup sampul buku atau menampilkan huruf awal judul jika sampul kosong. */
 const cover = (url, t) => `<div class="cover">${url ? `<img src="${esc(url)}" alt="${esc(t)}" />` : ''}<span>${esc((t || '?').charAt(0))}</span></div>`;
